@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Tasks - CRUDZASO">
+    <title>My Tasks - CRUDZASO</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo-box">
+                    <img src="../assets/img/logo_full.png" alt="Logo">
+                </div>
+                <span class="sidebar-brand-name">CRUDZASO</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <img src="../assets/img/icon_dashboard.png" style="width: 20px;"> Dashboard
+                </a>
+                <a href="my-tasks.html" class="nav-item active">
+                    <img src="../assets/img/icon_tasks.svg" style="width: 20px;"> My Tasks
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <img src="../assets/img/icon_user.svg" style="width: 20px;"> Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-footer" id="sidebarFooterPlaceholder">
+                <div class="user-mini-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Avatar"
+                        class="user-avatar-small" id="userAvatarSmall">
+                    <div style="display: flex; flex-direction: column;">
+                        <span id="userNameSide" style="font-size: 14px; font-weight: 600;">User</span>
+                        <span style="font-size: 12px; color: var(--text-muted);">Student</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="breadcrumb"
+                    style="font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 8px;">
+                    <img src="../assets/img/icon_dashboard.png" style="width: 16px;"> / Dashboard / My Tasks
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div class="theme-switch-wrapper">
+                        <label class="theme-switch" for="themeCheckbox">
+                            <input type="checkbox" id="themeCheckbox">
+                            <div class="slider round">
+                                <span class="switch-icon" id="switchIcon">☀️</span>
+                            </div>
+                        </label>
+                        <span class="theme-mode-label" id="themeModeLabel">LIGHT MODE</span>
+                    </div>
+                    <div style="width: 1px; height: 24px; background: var(--border-color);"></div>
+                    <button onclick="logout()"
+                        style="background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; color: var(--danger); font-weight: 600;"
+                        title="Logout">
+                        Logout <img src="../assets/img/icon_logout.png" style="width: 24px;">
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="fade-in">
+                    <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 8px;">Task Management</h1>
+                    <p style="color: var(--text-muted); margin-bottom: 32px;">Update your progress and track assigned
+                        academic activities.</p>
+
+                    <!-- Productivity Indicators -->
+                    <div id="productivityContainer"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 32px;">
+                        <div class="card" style="padding: 24px; display: flex; align-items: center; gap: 20px;">
+                            <div id="productivityCircle"
+                                style="width: 60px; height: 60px; border-radius: 50%; background: conic-gradient(var(--primary) 0%, #eee 0%); display: flex; align-items: center; justify-content: center; position: relative; font-weight: 700; color: var(--primary);">
+                                <div
+                                    style="position: absolute; width: 48px; height: 48px; background: white; border-radius: 50%;">
+                                </div>
+                                <span id="completionRateText" style="position: relative; z-index: 1;">0%</span>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">Efficiency
+                                    Rate</h4>
+                                <div style="font-size: 18px; font-weight: 700;">Task Completion</div>
+                            </div>
+                        </div>
+
+                        <div class="card" style="padding: 24px; display: flex; align-items: center; gap: 20px;">
+                            <div
+                                style="width: 50px; height: 50px; background: #e8f0fe; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <img src="../assets/img/nav_tasks.png" style="width: 24px;">
+                            </div>
+                            <div>
+                                <h4 style="font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">Active Goals
+                                </h4>
+                                <div id="activeGoalsText" style="font-size: 20px; font-weight: 700;">0 Tasks</div>
+                            </div>
+                        </div>
+
+                        <div class="card"
+                            style="padding: 24px; display: flex; align-items: center; gap: 10px; justify-content: space-between;">
+                            <div>
+                                <h4 style="font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">Weekly
+                                    Performance</h4>
+                                <div style="display: flex; align-items: flex-end; gap: 6px; height: 30px; margin-top: 10px;"
+                                    id="miniChart">
+                                    <div style="width: 8px; height: 40%; background: #eee; border-radius: 4px;"></div>
+                                    <div style="width: 8px; height: 70%; background: #eee; border-radius: 4px;"></div>
+                                    <div style="width: 8px; height: 50%; background: #eee; border-radius: 4px;"></div>
+                                    <div
+                                        style="width: 8px; height: 90%; background: var(--primary); border-radius: 4px;">
+                                    </div>
+                                    <div style="width: 8px; height: 60%; background: #eee; border-radius: 4px;"></div>
+                                    <div style="width: 8px; height: 30%; background: #eee; border-radius: 4px;"></div>
+                                    <div style="width: 8px; height: 80%; background: #eee; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <span style="color: var(--success); font-weight: 700; font-size: 14px;">+12%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header-actions">
+                            <div class="search-wrapper">
+                                <input type="text" class="search-input" placeholder="Filter tasks by name..."
+                                    id="taskSearch">
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline btn-sm active" data-filter="all">All</button>
+                                <button class="btn btn-outline btn-sm" data-filter="pending">Pending</button>
+                                <button class="btn btn-outline btn-sm" data-filter="in-progress">In Progress</button>
+                                <button class="btn btn-outline btn-sm" data-filter="completed">Completed</button>
+                                <div style="width: 1px; height: 20px; background: var(--border-color); margin: 0 8px;">
+                                </div>
+                                <div class="view-toggle">
+                                    <button class="view-btn active" id="tableViewBtn" title="Table View">📋</button>
+                                    <button class="view-btn" id="kanbanViewBtn" title="Kanban View">🗂️</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tasksContainerWrapper">
+                            <table class="data-table" id="tasksTable">
+                                <thead>
+                                    <tr>
+                                        <th>Task Name</th>
+                                        <th>Status</th>
+                                        <th>Priority</th>
+                                        <th>Due Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tasksContainer">
+                                    <tr>
+                                        <td colspan="5">
+                                            <div class="skeleton skeleton-text"></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="5">
+                                            <div class="skeleton skeleton-text"></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div id="kanbanContainer" class="kanban-board" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Update Status Modal -->
+    <div id="taskModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header" style="margin-bottom: 32px;">
+                <h2 id="modalTitle" style="font-size: 24px;">Update Status</h2>
+                <button onclick="closeTaskModal()"
+                    style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+            </div>
+
+            <form id="taskForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label class="form-label">Task Title</label>
+                        <input type="text" id="taskTitle" class="input-field" readonly
+                            style="background: var(--bg-main);">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Current Status</label>
+                        <select id="taskStatus" class="input-field">
+                            <option value="pending">Pending</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Priority</label>
+                        <input type="text" id="taskPriority" class="input-field" readonly
+                            style="background: var(--bg-main);">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Due Date</label>
+                        <input type="text" id="taskDueDate" class="input-field" readonly
+                            style="background: var(--bg-main);">
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label class="form-label">Description</label>
+                        <textarea id="taskDescription" class="input-field"
+                            style="min-height: 100px; background: var(--bg-main);" readonly></textarea>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px;">
+                    <button type="button" class="btn btn-ghost" onclick="closeTaskModal()">Cancel</button>
+                    <button type="submit" class="btn btn-signin" style="width: auto; padding: 12px 32px;">Update
+                        Progress</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../js/user-guard.js"></script>
+    <script type="module" src="../js/tasks.js"></script>
+    <script type="module" src="../js/logout.js"></script>
+</body>
+
+</html>

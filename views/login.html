@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to CRUDZASO - Premium Academic Task Management">
+    <title>Login - CRUDZASO</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="auth-container">
+        <!-- Visual Side -->
+        <div class="auth-visual-side">
+            <div class="auth-visual-content">
+                <img src="../assets/img/logo_full.png" alt="CRUDZASO Logo" class="auth-visual-logo">
+                <h1 class="auth-visual-title">Welcome Back</h1>
+                <p class="auth-visual-subtitle">The ultimate academic productivity platform for elite students and
+                    educators.</p>
+            </div>
+        </div>
+
+        <!-- Form Side -->
+        <div class="auth-form-side">
+            <div class="auth-card">
+                <div class="auth-header" style="margin-bottom: 32px;">
+                    <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">Welcome back</h2>
+                    <p style="color: var(--text-muted);">Enter your credentials to access your workspace.</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="email" class="input-field" placeholder="student@example.com" required
+                            autocomplete="email" oninvalid="this.setCustomValidity('Please fill out this field.')"
+                            oninput="this.setCustomValidity('')">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label class="form-label">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" class="input-field" placeholder="••••••••" required
+                                autocomplete="current-password"
+                                oninvalid="this.setCustomValidity('Please fill out this field.')"
+                                oninput="this.setCustomValidity('')">
+                            <span class="password-toggle" id="togglePassword">
+                                <i data-lucide="eye"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: 24px;">
+                        <a href="#"
+                            style="font-size: 14px; font-weight: 600; color: var(--primary); text-decoration: none;">Forgot
+                            password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-signin" style="width: 100%; height: 52px; font-size: 16px;">
+                        Sign in
+                    </button>
+                </form>
+
+                <div style="margin-top: 32px; text-align: center; font-size: 14px; color: var(--text-muted);">
+                    Don't have an account? <a href="register.html"
+                        style="color: var(--primary); font-weight: 700; text-decoration: none;">Create account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        const togglePassword = document.querySelector('#togglePassword');
+        const passwordInput = document.querySelector('#password');
+
+        togglePassword.addEventListener('click', function (e) {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // Update icon
+            if (type === 'password') {
+                this.innerHTML = '<i data-lucide="eye"></i>';
+            } else {
+                this.innerHTML = '<i data-lucide="eye-off"></i>';
+            }
+            lucide.createIcons();
+        });
+    </script>
+
+    <script type="module" src="../js/auth.js"></script>
+</body>
+
+</html>
